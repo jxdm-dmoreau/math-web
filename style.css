@@ -77,6 +77,8 @@ button { font: inherit; cursor: pointer; }
   padding: 0.5rem;
 }
 
+.coin { position: fixed; top: 0.75rem; left: 0.75rem; }
+
 .discret { color: var(--discret); font-size: 1.2rem; margin: 0; }
 
 .operation {
