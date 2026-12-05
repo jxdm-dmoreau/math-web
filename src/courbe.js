@@ -7,10 +7,13 @@ const MARGE = 10;
 
 export function calculerPoints(series, objectifMs, largeur, hauteur) {
   const dernieres = series.slice(-MAX_POINTS);
-  const maxY = Math.max(objectifMs * 1.5, ...dernieres.map(s => s.tempsMs));
+  // Échelle plafonnée à 2× l'objectif : une série anormalement lente (tablette
+  // posée, appel…) est dessinée coupée en haut au lieu d'écraser la courbe.
+  const plusLent = Math.max(...dernieres.map(s => s.tempsMs));
+  const maxY = Math.max(objectifMs * 1.5, Math.min(plusLent, objectifMs * 2));
   const utileX = largeur - 2 * MARGE;
   const utileY = hauteur - 2 * MARGE;
-  const y = t => MARGE + utileY * (1 - t / maxY);
+  const y = t => MARGE + utileY * (1 - Math.min(t, maxY) / maxY);
 
   const points = dernieres.map((s, i) => ({
     x: dernieres.length === 1 ? largeur / 2 : MARGE + (utileX * i) / (dernieres.length - 1),

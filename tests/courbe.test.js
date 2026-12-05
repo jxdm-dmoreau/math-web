@@ -40,3 +40,11 @@ test('le dernier point est marqué, polyline et ligne objectif présentes', () =
   assert.ok(svg.includes('class="objectif"'));
   assert.ok(svg.startsWith('<svg') && svg.includes('viewBox="0 0 300 150"'));
 });
+
+test('une série très lente (oubli, appel) n\'écrase pas la courbe : échelle plafonnée, point coupé en haut', () => {
+  const series = [serie(600000), ...Array.from({ length: 5 }, (_, i) => serie(55000 - i * 2000))];
+  const { points, yObjectif } = calculerPoints(series, 60000, 300, 150);
+  assert.equal(points[0].y, 10);
+  assert.ok(yObjectif <= 80, `objectif à y=${yObjectif}, doit rester vers le milieu`);
+  assert.ok(points[5].y - points[1].y > 5, 'les séries normales restent distinguables');
+});
