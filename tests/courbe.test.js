@@ -22,9 +22,9 @@ test('plus de 20 séries → 20 points', () => {
   assert.equal(calculerPoints(series, 60000, 300, 150).points.length, 20);
 });
 
-test('temps plus court → point plus haut ; objectif dans le cadre', () => {
+test('temps plus court → point plus bas (0 en bas) ; objectif dans le cadre', () => {
   const { points, yObjectif } = calculerPoints([serie(90000), serie(45000)], 60000, 300, 150);
-  assert.ok(points[1].y < points[0].y);
+  assert.ok(points[1].y > points[0].y);
   assert.ok(yObjectif > 0 && yObjectif < 150);
 });
 
