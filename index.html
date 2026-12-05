@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables de multiplication</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="reglages">
+      <h1>Tables de multiplication</h1>
+      <form id="form-reglages">
+        <label>
+          Nombre de calculs
+          <input id="champ-count" type="number" inputmode="numeric" min="5" max="50" step="1">
+        </label>
+        <label>
+          Table maximum
+          <input id="champ-table" type="number" inputmode="numeric" min="2" max="10" step="1">
+        </label>
+        <button type="submit" class="principal">Commencer</button>
+      </form>
+    </section>
+
+    <section id="calcul" hidden>
+      <p id="progression" class="discret"></p>
+      <p id="operation" class="operation"></p>
+      <button id="suivant" type="button" class="principal">Suivant</button>
+      <button id="arreter" type="button" class="lien">Arrêter</button>
+    </section>
+
+    <section id="resultat" hidden>
+      <p id="message" class="message"></p>
+      <p id="temps" class="temps"></p>
+      <p id="objectif" class="discret"></p>
+      <p id="meilleur" class="discret"></p>
+      <div id="courbe"></div>
+      <button id="recommencer" type="button" class="principal">Recommencer</button>
+      <button id="vers-reglages" type="button" class="lien">Réglages</button>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

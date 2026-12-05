@@ -1,0 +1,101 @@
+:root {
+  --fond: #fdf8f0;
+  --texte: #2b2a33;
+  --accent: #3b6fd8;
+  --accent-fonce: #2851a8;
+  --discret: #6b6a75;
+  --succes: #e2563b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+section {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+section[hidden] { display: none; }
+
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 0.5rem; }
+
+form { display: flex; flex-direction: column; gap: 1.25rem; width: 100%; max-width: 22rem; }
+
+label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.2rem; text-align: left; }
+
+input {
+  font: inherit;
+  font-size: 1.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #c9c6d3;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+button { font: inherit; cursor: pointer; }
+
+.principal {
+  min-height: 64px;
+  width: 100%;
+  max-width: 22rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 0.8rem;
+  touch-action: manipulation;
+}
+
+.principal:active { background: var(--accent-fonce); }
+
+.lien {
+  background: none;
+  border: none;
+  color: var(--discret);
+  font-size: 1.05rem;
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+.discret { color: var(--discret); font-size: 1.2rem; margin: 0; }
+
+.operation {
+  font-size: min(20vh, 16vw, 11rem);
+  white-space: nowrap;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.message { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; margin: 0; }
+
+.temps { font-size: clamp(2.4rem, 9vw, 4rem); font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+
+#courbe { width: 100%; max-width: 30rem; }
+
+.courbe { width: 100%; height: auto; display: block; }
+.courbe .objectif { stroke: var(--succes); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.courbe .trace { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.courbe circle { fill: var(--accent); }
+.courbe circle.dernier { fill: var(--succes); stroke: #fff; stroke-width: 2; r: 6; }
