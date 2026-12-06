@@ -6,6 +6,7 @@ import {
   ajouterSerie, seriesComparables, meilleurTemps,
 } from './stockage.js';
 import { courbeSVG } from './courbe.js';
+import { chargerVersion } from './version-affichage.js';
 
 const ANTI_REBOND_MS = 250;
 const $ = id => document.getElementById(id);
@@ -93,3 +94,4 @@ $('vers-reglages').addEventListener('click', () => { remplirReglages(); afficher
 
 remplirReglages();
 afficher('reglages');
+chargerVersion().then(v => { $('version').textContent = v; });
