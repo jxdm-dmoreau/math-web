@@ -3,7 +3,7 @@ import { genererSerie } from './calculs.js';
 import { objectifMs, choisirMessage, formatTemps } from './resultat.js';
 import {
   chargerReglages, sauverReglages, normaliserReglages,
-  ajouterSerie, seriesComparables, meilleurTemps,
+  ajouterSerie, chargerHistorique, seriesComparables, meilleurTemps,
 } from './stockage.js';
 import { courbeSVG } from './courbe.js';
 import { chargerVersion } from './version-affichage.js';
@@ -16,7 +16,7 @@ let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 if (!storage) storage = { getItem: () => null, setItem: () => {} };
 
-const ecrans = ['reglages', 'calcul', 'resultat'];
+const ecrans = ['reglages', 'calcul', 'resultat', 'progression'];
 function afficher(nom) {
   for (const e of ecrans) $(e).hidden = e !== nom;
 }
@@ -88,6 +88,26 @@ $('suivant').addEventListener('click', () => {
   }
 });
 
+// Progression pour les réglages saisis (sans les enregistrer ni jouer de série).
+function afficherProgression() {
+  const r = normaliserReglages({ count: $('champ-count').value, tableMax: $('champ-table').value });
+  const comparables = seriesComparables(chargerHistorique(storage), r);
+  $('progression-reglages').textContent = `${r.count} calculs, tables jusqu'à ${r.tableMax}`;
+  $('progression-objectif').textContent = `Objectif : ${formatTemps(objectifMs(r.count))}`;
+  if (comparables.length) {
+    $('progression-meilleur').textContent =
+      `Meilleur temps : ${formatTemps(meilleurTemps(comparables))} (${comparables.length} série${comparables.length > 1 ? 's' : ''})`;
+    $('progression-courbe').innerHTML = courbeSVG(comparables, objectifMs(r.count));
+  } else {
+    $('progression-meilleur').textContent = 'Pas encore de série avec ces réglages.';
+    $('progression-courbe').innerHTML = '';
+  }
+  afficher('progression');
+  $('progression-retour').focus();
+}
+
+$('voir-progression').addEventListener('click', afficherProgression);
+$('progression-retour').addEventListener('click', () => afficher('reglages'));
 $('arreter').addEventListener('click', () => { remplirReglages(); afficher('reglages'); });
 $('recommencer').addEventListener('click', demarrer);
 $('vers-reglages').addEventListener('click', () => { remplirReglages(); afficher('reglages'); });
