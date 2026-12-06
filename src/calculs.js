@@ -1,9 +1,9 @@
 // Génération des calculs de multiplication.
 
-const MIN = 1;
-const MAX = 10;
+const MIN = 2;
+const MAX = 9;
 
-/** Toutes les paires [a, b] (1..10) dont le plus petit facteur est ≤ tableMax. */
+/** Toutes les paires [a, b] (2..9, on saute les tables trop faciles de 1 et 10) dont le plus petit facteur est ≤ tableMax. */
 export function calculsAutorises(tableMax) {
   const paires = [];
   for (let a = MIN; a <= MAX; a++) {

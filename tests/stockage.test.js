@@ -12,8 +12,8 @@ const fauxStorage = (init = {}) => {
 const storageCasse = { getItem() { throw new Error('x'); }, setItem() { throw new Error('x'); } };
 
 test('réglages par défaut si rien de stocké', () => {
-  assert.deepEqual(REGLAGES_PAR_DEFAUT, { count: 20, tableMax: 10 });
-  assert.deepEqual(chargerReglages(fauxStorage()), { count: 20, tableMax: 10 });
+  assert.deepEqual(REGLAGES_PAR_DEFAUT, { count: 20, tableMax: 9 });
+  assert.deepEqual(chargerReglages(fauxStorage()), { count: 20, tableMax: 9 });
 });
 
 test('aller-retour des réglages', () => {
@@ -23,15 +23,15 @@ test('aller-retour des réglages', () => {
 });
 
 test('normalisation des réglages', () => {
-  assert.deepEqual(normaliserReglages({ count: 0, tableMax: 999 }), { count: 5, tableMax: 10 });
-  assert.deepEqual(normaliserReglages({ count: '', tableMax: 'abc' }), { count: 20, tableMax: 10 });
+  assert.deepEqual(normaliserReglages({ count: 0, tableMax: 999 }), { count: 5, tableMax: 9 });
+  assert.deepEqual(normaliserReglages({ count: '', tableMax: 'abc' }), { count: 20, tableMax: 9 });
   assert.deepEqual(normaliserReglages({ count: '12', tableMax: '1' }), { count: 12, tableMax: 2 });
-  assert.deepEqual(normaliserReglages(null), { count: 20, tableMax: 10 });
+  assert.deepEqual(normaliserReglages(null), { count: 20, tableMax: 9 });
 });
 
 test('JSON corrompu → valeurs par défaut', () => {
   const s = fauxStorage({ 'tables.reglages': '{oups', 'tables.historique': 'pas du json' });
-  assert.deepEqual(chargerReglages(s), { count: 20, tableMax: 10 });
+  assert.deepEqual(chargerReglages(s), { count: 20, tableMax: 9 });
   assert.deepEqual(chargerHistorique(s), []);
 });
 
@@ -40,7 +40,7 @@ test('historique stocké mais pas un tableau → []', () => {
 });
 
 test('storage qui lève → aucune exception', () => {
-  assert.deepEqual(chargerReglages(storageCasse), { count: 20, tableMax: 10 });
+  assert.deepEqual(chargerReglages(storageCasse), { count: 20, tableMax: 9 });
   assert.deepEqual(chargerHistorique(storageCasse), []);
   assert.doesNotThrow(() => sauverReglages(storageCasse, { count: 10, tableMax: 5 }));
   assert.doesNotThrow(() => ajouterSerie(storageCasse, { date: 'd', tempsMs: 1, count: 10, tableMax: 5 }));

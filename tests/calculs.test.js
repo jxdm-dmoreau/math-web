@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calculsAutorises, genererSerie } from '../src/calculs.js';
 
-test('table max 10 : 100 calculs', () => {
-  assert.equal(calculsAutorises(10).length, 100);
+test('table max 9 : 64 calculs, jamais de facteur 1 ni 10', () => {
+  const paires = calculsAutorises(9);
+  assert.equal(paires.length, 64);
+  assert.ok(paires.every(([a, b]) => a >= 2 && a <= 9 && b >= 2 && b <= 9));
 });
 
 test('table max 7 : 8×3 autorisé, 8×9 interdit', () => {
@@ -12,8 +14,8 @@ test('table max 7 : 8×3 autorisé, 8×9 interdit', () => {
   assert.ok(!cles.includes('8x9') && !cles.includes('9x8'));
 });
 
-test('table max 2 : 36 calculs', () => {
-  assert.equal(calculsAutorises(2).length, 36);
+test('table max 2 : 15 calculs (table de 2, de 2×2 à 2×9 et 9×2)', () => {
+  assert.equal(calculsAutorises(2).length, 15);
 });
 
 test('série de 20 : 20 calculs distincts et autorisés', () => {

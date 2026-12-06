@@ -4,8 +4,8 @@
 const CLE_REGLAGES = 'tables.reglages';
 const CLE_HISTORIQUE = 'tables.historique';
 
-export const REGLAGES_PAR_DEFAUT = Object.freeze({ count: 20, tableMax: 10 });
-const BORNES = { count: [5, 50], tableMax: [2, 10] };
+export const REGLAGES_PAR_DEFAUT = Object.freeze({ count: 20, tableMax: 9 });
+const BORNES = { count: [5, 50], tableMax: [2, 9] };
 
 function entierBorne(valeur, [min, max], defaut) {
   const n = parseInt(valeur, 10);
