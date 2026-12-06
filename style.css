@@ -97,6 +97,12 @@ button { font: inherit; cursor: pointer; }
 #courbe { width: 100%; max-width: 30rem; }
 
 .courbe { width: 100%; height: auto; display: block; }
+.courbe .grille { stroke: #e3e0ea; stroke-width: 1; }
+.courbe .axe { stroke: var(--discret); stroke-width: 1.5; }
+.courbe text { font-family: inherit; fill: var(--discret); }
+.courbe .graduation { font-size: 11px; font-variant-numeric: tabular-nums; }
+.courbe .titre-axe { font-size: 11px; font-weight: 600; }
+.courbe .libelle-objectif { font-size: 11px; font-weight: 600; fill: var(--succes); }
 .courbe .objectif { stroke: var(--succes); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .courbe .trace { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
 .courbe circle { fill: var(--accent); }
