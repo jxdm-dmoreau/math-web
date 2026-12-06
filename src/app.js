@@ -16,7 +16,7 @@ let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 if (!storage) storage = { getItem: () => null, setItem: () => {} };
 
-const ecrans = ['reglages', 'calcul', 'resultat', 'progression'];
+const ecrans = ['reglages', 'calcul', 'resultat', 'ecran-progression'];
 function afficher(nom) {
   for (const e of ecrans) $(e).hidden = e !== nom;
 }
@@ -102,7 +102,7 @@ function afficherProgression() {
     $('progression-meilleur').textContent = 'Pas encore de série avec ces réglages.';
     $('progression-courbe').innerHTML = '';
   }
-  afficher('progression');
+  afficher('ecran-progression');
   $('progression-retour').focus();
 }
 
