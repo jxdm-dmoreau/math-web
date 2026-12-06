@@ -28,7 +28,8 @@ jobs:
       - name: Tests
         run: npm test
       - name: Numéro de version (sha court + date du dernier commit)
-        run: echo "export const VERSION = { sha: '$(git rev-parse --short HEAD)', date: '$(git log -1 --format=%cI)' };" > src/version.js
+        run: |
+          echo "export const VERSION = { sha: '$(git rev-parse --short HEAD)', date: '$(git log -1 --format=%cI)' };" > src/version.js
       - name: Préparer le site
         run: mkdir _site && cp -r index.html style.css src _site/
       - uses: actions/upload-pages-artifact@v3
